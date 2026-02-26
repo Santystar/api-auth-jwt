@@ -1,7 +1,6 @@
 import { Router } from "express";
 import { register, login } from "../controllers/authController.js";
-import { verifyToken } from "../middlewares/authMiddleware.js";
-
+import { verifyToken, authorizeRoles } from "../middlewares/authMiddleware.js";
 
 const router = Router();
 
@@ -18,3 +17,15 @@ router.get("/profile", verifyToken, (req, res) => {
   });
 });
 export default router;
+
+router.get(
+  "/admin",
+  verifyToken,
+  authorizeRoles("ADMIN"),
+  (req, res) => {
+    res.json({
+      ok: true,
+      message: "Ruta solo para administradores"
+    });
+  }
+);
