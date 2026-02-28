@@ -1,23 +1,23 @@
 import { Router } from "express";
-import { register, login } from "../controllers/authController.js";
+import { register, login, getProfile } from "../controllers/authController.js";
 import { verifyToken, authorizeRoles } from "../middlewares/authMiddleware.js";
 
 const router = Router();
 
-// Ruta de registro
+// ======================
+// RUTAS PÚBLICAS
+// ======================
 router.post("/register", register);
 router.post("/login", login);
 
-// Ruta protegida de prueba
-router.get("/profile", verifyToken, (req, res) => {
-  res.json({
-    ok: true,
-    message: "Ruta protegida funcionando correctamente",
-    user: req.user
-  });
-});
-export default router;
+// ======================
+// RUTA PROTEGIDA - PERFIL
+// ======================
+router.get("/profile", verifyToken, getProfile);
 
+// ======================
+// RUTA SOLO ADMIN
+// ======================
 router.get(
   "/admin",
   verifyToken,
@@ -29,3 +29,5 @@ router.get(
     });
   }
 );
+
+export default router;
